@@ -1,13 +1,18 @@
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@Getter // геттери для id, products, totalPrice, status (статичне поле nextId Lombok пропускає)
 public class Order {
     private static int nextId = 1;   // Лічильник номерів замовлень
 
     private int id;                  // Номер замовлення
     private List<Product> products;  // Список товарів у замовленні
     private double totalPrice;       // Загальна вартість замовлення
-    private String status;           // Статус замовлення
+    @Setter
+    private String status;           // Статус замовлення (єдине поле з сеттером)
 
     // Конструктор
     public Order(Cart cart) {
@@ -15,28 +20,6 @@ public class Order {
         this.products = new ArrayList<>(cart.getProducts()); // Копіювання товарів з кошика
         this.totalPrice = cart.getTotalPrice();
         this.status = "Нове"; // Стандартний статус при створенні замовлення
-    }
-
-    // Метод для зміни статусу замовлення
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    // Геттери
-    public int getId() {
-        return id;
-    }
-
-    public List<Product> getProducts() {
-        return products;
-    }
-
-    public double getTotalPrice() {
-        return totalPrice;
-    }
-
-    public String getStatus() {
-        return status;
     }
 
     // Метод для виведення інформації про замовлення

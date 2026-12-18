@@ -1,13 +1,11 @@
+import lombok.NoArgsConstructor;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@NoArgsConstructor
 public class Cart {
-    private List<Product> products; // Список товарів у кошику
-
-    // Конструктор класу
-    public Cart() {
-        this.products = new ArrayList<>();
-    }
+    private final List<Product> products = new ArrayList<>(); // Список товарів у кошику
 
     // Метод для додавання товару до кошика
     public void addProduct(Product product) {
@@ -31,7 +29,7 @@ public class Cart {
         return false;
     }
 
-    // Отримання копії списку товарів (щоб запобігти змінам ззовні)
+    // Отримання копії списку товарів (власний геттер, бо Lombok-геттер віддав би сам список)
     public List<Product> getProducts() {
         return new ArrayList<>(products);
     }
